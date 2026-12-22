@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kumari Chandini | Portfolio Home</title>
+<meta name="description" content="Personal portfolio of Kumari Chandini, an AI and Data Science student. Explore projects, skills and contact details.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Kumari Chandini | Portfolio Home"><meta property="og:description" content="Personal portfolio of Kumari Chandini, an AI and Data Science student. Explore projects, skills and contact details."><meta property="og:type" content="website">
+<link rel="canonical" href="https://www.example.com/">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap");
+
+/* 1. Theme variables */
+:root{color-scheme:light;--bg:#f5f8fb;--surface:#fff;--text:#14213d;--muted:#46546e;--brand:#14213d;--on-brand:#fff;--link:#075e73;--accent:#ffc83d;--line:#d3dce8;--field:#66758f;--focus:#c2410c;--space:1rem;--radius:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1524;--surface:#172136;--text:#e9eef7;--muted:#b4c0d4;--brand:#070c17;--link:#7dd3e8;--line:#2c3a57;--field:#8291ad;--focus:#ffa857}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1524;--surface:#172136;--text:#e9eef7;--muted:#b4c0d4;--brand:#070c17;--link:#7dd3e8;--line:#2c3a57;--field:#8291ad;--focus:#ffa857}
+
+/* 2. Base (mobile first) */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);font:1rem/1.6 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:0 0 var(--space)}
+h2{font-size:1.4rem;margin:0 0 .75rem}
+h3{font-size:1.15rem;margin:0}
+p{margin:0 0 var(--space);max-width:65ch}
+a{color:var(--link)}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip-link{position:absolute;left:0;top:-100px;padding:.75rem 1rem;background:var(--accent);color:#000;z-index:10}
+.skip-link:focus{top:0}
+
+/* 3. Header, nav, footer (Flexbox) */
+header,footer{background:var(--brand);color:var(--on-brand);padding:var(--space)}
+header{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding-top:calc(var(--space) + env(safe-area-inset-top,0px))}
+.logo{margin:0;font-size:1.3rem}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.5rem 0;color:var(--on-brand);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a[aria-current="page"]{border-color:var(--accent);font-weight:600}
+.theme-toggle{font:inherit;cursor:pointer;background:transparent;color:var(--on-brand);border:1px solid currentColor;border-radius:999px;padding:.4rem 1rem}
+footer{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:calc(var(--space) + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+footer a{color:var(--on-brand)}
+footer p{margin:0}
+address{font-style:normal}
+
+/* 4. Page layouts (CSS Grid) */
+.page{width:100%;max-width:70rem;margin:0 auto;padding:2rem var(--space);display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-content:start}
+.page>*{margin:0}
+.home>section,.about>:not(.title),article,fieldset,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.home main>section:first-child{border-top:8px solid var(--accent);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.home ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;list-style:none;padding:0;margin:0}
+.home li{padding:.75rem;border-left:4px solid var(--link);background:var(--bg)}
+.projects section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space)}
+.projects section>h2{grid-column:1/-1;margin:0}
+.projects article{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.projects article p{margin:0}
+.projects article a{margin-top:auto}
+
+/* 5. Buttons and form */
+.button{display:inline-block;justify-self:start;padding:.75rem 1.5rem;font:inherit;font-weight:600;background:var(--accent);color:#14213d;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space)}
+form h2{margin:0}
+fieldset{margin:0;min-width:0}
+legend{font-weight:600;padding:0 .4rem}
+.field{display:flex;flex-direction:column;gap:.25rem;margin-bottom:var(--space)}
+label{font-weight:600}
+input,select,textarea{width:100%;padding:.65rem;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--field);border-radius:8px}
+.hint{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* 6. Tablet: 768px and up */
+@media (min-width:48em){
+  :root{--space:1.5rem}
+  header{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+  footer{flex-direction:row;justify-content:space-between}
+  .about,form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about>.title,.about>article,form>h2,form>.button{grid-column:1/-1}
+}
+
+/* 7. Desktop: 1024px and up */
+@media (min-width:64em){
+  .page{padding-block:3.5rem}
+  .home{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+  .contact{max-width:60rem}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{scroll-behavior:smooth}
+.title{font-size:clamp(1.8rem,5vw,2.5rem)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>
+// Runs in <head> so the saved theme applies before the page is drawn
+const root = document.documentElement;
+try {
+  const saved = localStorage.getItem("theme");
+  if (saved) root.dataset.theme = saved;
+} catch (e) {}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".theme-toggle");
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const label = () => (btn.textContent = isDark() ? "Light mode" : "Dark mode");
+
+  btn.hidden = false;
+  label();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    label();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+});
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><p class="logo">Kumari Chandini</p><nav aria-label="Main navigation"><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav><button type="button" class="theme-toggle" hidden>Dark mode</button></header>
+<main id="main-content">
+<div id="home" class="page home">
+<section aria-labelledby="hero-h"><h1 id="hero-h">Hi, I'm Kumari Chandini</h1><p>I build clean, accessible and data-driven digital experiences.</p><a class="button" href="#projects">View my projects</a></section>
+<section aria-labelledby="sk-h"><h2 id="sk-h">Core Skills</h2><ul><li>Python and Java</li><li>Semantic HTML5 and CSS</li><li>Data analysis and visualization</li><li>Machine learning and computer vision</li></ul></section>
+</div>
+<div id="about" class="page about">
+<h2 class="title">About Me</h2><article aria-labelledby="bio-h"><h2 id="bio-h">Biography</h2><p>I'm Kumari Chandini, a student pursuing a degree in Artificial Intelligence and Data Science. I enjoy turning data into useful, accessible products.</p></article>
+<section aria-labelledby="ed-h"><h2 id="ed-h">Education</h2><p>B.Tech, Artificial Intelligence and Data Science. Coursework includes deep learning, computer vision, image processing, business analytics and cloud computing.</p></section>
+<aside aria-labelledby="in-h"><h2 id="in-h">Interests</h2><ul><li>Machine learning</li><li>Data storytelling</li><li>Music</li></ul></aside>
+</div>
+<div id="projects" class="page projects">
+<h2 class="title">My Projects</h2><section aria-labelledby="f-h"><h2 id="f-h">Featured Work</h2>
+<article aria-labelledby="p1"><h3 id="p1">Accessible Personal Portfolio Website</h3><p>A multi-page portfolio built with semantic HTML5, ARIA labels and roles, SEO-friendly meta tags and a tab-navigable contact form, aiming for 100 on Lighthouse Accessibility and SEO audits.</p><p><strong>Tech:</strong> HTML5, CSS, ARIA, Lighthouse</p><a href="#home">Back to the home section</a></article>
+<article aria-labelledby="p2"><h3 id="p2">More projects coming soon</h3><p>I am currently learning and building projects in artificial intelligence and data science. New work will be added here.</p></article></section>
+</div>
+<div id="contact" class="page contact">
+<h2 class="title">Contact Me</h2><p>Fields marked with an asterisk (*) are required.</p>
+<form id="cf" action="https://formspree.io/f/your-id" method="post" aria-labelledby="fh"><h2 id="fh">Send a message</h2>
+<fieldset><legend>Your details</legend>
+<div class="field"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name" required aria-required="true"></div>
+<div class="field"><label for="email">Email address *</label><input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="eh"><p id="eh" class="hint">I will only use this to reply to you.</p></div></fieldset>
+<fieldset><legend>Your message</legend>
+<div class="field"><label for="subject">Subject</label><select id="subject" name="subject"><option value="general">General enquiry</option><option value="collab">Collaboration</option><option value="job">Job or internship</option></select></div>
+<div class="field"><label for="message">Message *</label><textarea id="message" name="message" rows="6" required aria-required="true"></textarea></div></fieldset>
+<button type="submit" class="button">Send message</button></form><div role="status" aria-live="polite" id="form-status"></div>
+</div>
+</main>
+<footer><address>Email: <a href="mailto:kumarichandinib291@gmail.com">kumarichandinib291@gmail.com</a></address><p><small>&copy; 2026 Kumari Chandini. All rights reserved.</small></p></footer>
+</body>
+</html>
